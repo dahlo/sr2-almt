@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <DebugType>embedded</DebugType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>10</LangVersion>
+    <AssemblyName>AnyLangMod</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <!-- Reference assemblies from lib directory -->
+  <ItemGroup>
+    <Reference Include="lib/0Harmony.dll" />
+    <Reference Include="lib/Assembly-CSharp.dll" />
+    <Reference Include="lib/Il2CppInterop.Common.dll" />
+    <Reference Include="lib/Il2CppInterop.Generator.dll" />
+    <Reference Include="lib/Il2CppInterop.Runtime.dll" />
+    <Reference Include="lib/Il2Cppmscorlib.dll" />
+    <Reference Include="lib/MelonLoader.dll" />
+    <Reference Include="lib/Unity.Addressables.dll" />
+    <Reference Include="lib/Unity.Localization.dll" />
+    <Reference Include="lib/Unity.ResourceManager.dll" />
+    <Reference Include="lib/Unity.TextMeshPro.dll" />
+    <Reference Include="lib/UnityEngine.AssetBundleModule.dll" />
+    <Reference Include="lib/UnityEngine.CoreModule.dll" />
+    <Reference Include="lib/UnityEngine.TextRenderingModule.dll" />
+  </ItemGroup>
+
+  <!-- Embedded resources -->
+  <ItemGroup>
+    <!-- Translation JSON files -->
+    <EmbeddedResource Include="LangFiles\**\*.json" />
+  </ItemGroup>
+</Project>

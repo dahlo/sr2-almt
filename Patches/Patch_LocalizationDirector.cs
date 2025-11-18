@@ -1,5 +1,5 @@
 using AnyLangMod;
-﻿using HarmonyLib;
+using HarmonyLib;
 using Il2CppMonomiPark.SlimeRancher.UI.Localization;
 using MelonLoader;
 

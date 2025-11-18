@@ -1,5 +1,5 @@
 using AnyLangMod;
-﻿using HarmonyLib;
+using HarmonyLib;
 using MelonLoader;
 
 namespace AnyLangMod.Patches

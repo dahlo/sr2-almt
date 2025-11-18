@@ -11,6 +11,7 @@ using UnityEngine.Localization.Tables;
 using UnityEngine.ResourceManagement.ResourceLocations;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using Object = UnityEngine.Object;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 
 namespace AnyLangMod
 {
@@ -26,11 +27,16 @@ namespace AnyLangMod
     internal static void Setup()
     {
       Stream manifestResourceStream = Melon<EntryPoint>.Instance.MelonAssembly.Assembly.GetManifestResourceStream("AnyLangMod.morelanguages");
+      MelonLogger.Msg($"morelanguages stream: {manifestResourceStream != null}");
+
       if (manifestResourceStream != null)
       {
         byte[] buffer = new byte[manifestResourceStream.Length];
+        MelonLogger.Msg($"morelanguages size: {manifestResourceStream.Length} bytes");
         _ = manifestResourceStream.Read((System.Span<byte>) buffer);
         AssetBundle assetBundle = AssetBundle.LoadFromMemory(buffer);
+        MelonLogger.Msg($"AssetBundle loaded: {assetBundle != null}");
+
         var enumerable = assetBundle.LoadAllAssets(Il2CppType.Of<Font>()).Select(x => x.Cast<Font>());
         foreach (var font in enumerable)
         {
@@ -38,10 +44,10 @@ namespace AnyLangMod
           tmpFontAsset.hideFlags |= HideFlags.HideAndDontSave;
           tmpFontAsset.name = font.name;
           FontAssets.Add(tmpFontAsset.name, tmpFontAsset);
+          MelonLogger.Msg($"Loaded font: {font.name}");
         }
         MelonLogger.Msg($"Loaded {FontAssets.Count} custom fonts");
       }
-    
     }
 
     internal static bool HasFonts()
@@ -63,18 +69,18 @@ namespace AnyLangMod
 
     internal static void InstallLexend(TextMeshProUGUI textMeshPro)
     {
-      if (!LanguageController.FontAssets.TryGetValue(textMeshPro.font.name.Replace(" (Latin)", string.Empty),
-            out var result))
+      TMP_FontAsset result = null;
+      if (!LanguageController.FontAssets.TryGetValue(textMeshPro.font.name.Replace(" (Latin)", string.Empty), out result))
         result = FontAssets.FirstOrDefault(x => x.Key.Contains("Lexend")).Value;
-        
-      if (result == null)
-        return; // Font not available, skip
-        
-      if (!textMeshPro.font.m_FallbackFontAssetTable.Contains(result))
-      {
-        textMeshPro.font.m_FallbackFontAssetTable.Add(result);
-      }
 
+      if (result != null)
+      {
+        MelonLogger.Msg($"Installing font {result.name} for {textMeshPro.font.name}");
+        if (!textMeshPro.font.m_FallbackFontAssetTable.Contains(result))
+        {
+          textMeshPro.font.m_FallbackFontAssetTable.Add(result);
+        }
+      }
     }
 
     public static void InstallLocale(Locale locale, Assembly assembly)
@@ -115,7 +121,7 @@ namespace AnyLangMod
       {
         var key = $"MODDEDLanguage/{tableCollectionName}_{locale.Identifier.Code}";
         var resourceLocation =
-          new ResourceLocationBase(key, key, typeof(BundledAssetProvider).FullName, Il2CppType.Of<Object>());
+          new ResourceLocationBase(key, key, typeof(BundledAssetProvider).FullName, Il2CppType.Of<Object>(), (Il2CppReferenceArray<IResourceLocation>)null);
         var list = new Il2CppSystem.Collections.Generic.List<IResourceLocation>();
         list.Add(resourceLocation.Cast<IResourceLocation>());
         ResourceLocationBases.Add(key, list.Cast<Il2CppSystem.Collections.Generic.IList<IResourceLocation>>());
@@ -129,7 +135,7 @@ namespace AnyLangMod
       cloned.name = original.name.Replace("_en(Clone)", $"_{localeAdded.Identifier.Code}", StringComparison.InvariantCultureIgnoreCase);
       cloned.LocaleIdentifier = localeAdded.Identifier;
       cloned.hideFlags |= HideFlags.HideAndDontSave;
-      
+
       string assemblyName = assembly.GetName().Name;
       string resourceName = $"{assemblyName}.LangFiles.{localeAdded.Identifier.Code}.{original.SharedData.TableCollectionName}.json";
       using Stream resourceStream = assembly.GetManifestResourceStream(resourceName);
@@ -142,18 +148,16 @@ namespace AnyLangMod
       string jsonContent = reader.ReadToEnd();
       JsonObject translations = (JsonObject)JsonNode.Parse(jsonContent);
 
-      int matchedCount = 0;
-      foreach (var entry in cloned.m_TableEntries)
+      // Use explicit enumerator like decompiled version
+      var enumerator = cloned.m_TableEntries.GetEnumerator();
+      while (enumerator.MoveNext())
       {
-        if (!string.IsNullOrEmpty(entry.Value.Key) && translations.TryGetPropertyValue(entry.Value.Key, out var value))
+        var current = enumerator.Current;
+        if (!string.IsNullOrEmpty(current.Value.Key) && translations.TryGetPropertyValue(current.Value.Key, out var jsonNode))
         {
-          entry.Value.Value = value.ToString();
-          matchedCount++;
+          current.Value.Value = jsonNode.ToString();
         }
       }
-      
-      MelonLogger.Msg($"{original.SharedData.TableCollectionName}: matched {matchedCount}/{cloned.m_TableEntries.Count} entries");
-      MelonLogger.Msg($"{original.SharedData.TableCollectionName}: cached as '{cloned.name}'");
 
       return cloned;
     }

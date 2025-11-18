@@ -1,5 +1,5 @@
 using AnyLangMod;
-﻿using System.Globalization;
+using System.Globalization;
 using HarmonyLib;
 using Il2Cpp;
 using Il2CppTMPro;
@@ -15,33 +15,36 @@ public class Patch_TextMeshProUGUI
     {
         if (!__instance.font)
             return;
-            
-        // Only install custom fonts if they're loaded
-        if (LanguageController.HasFonts())
+
+        // Remove the HasFonts check - always try to install
+        if (__instance.font.name.Contains("Runsell Type - HemispheresCaps"))
         {
-            if (__instance.font.name.Contains("Runsell Type - HemispheresCaps"))
-            {
-                LanguageController.InstallHemispheres(__instance);
-            }
-            else
-            {
-                LanguageController.InstallLexend(__instance);
-            }
+            LanguageController.InstallHemispheres(__instance);
+        }
+        else
+        {
+            LanguageController.InstallLexend(__instance);
         }
     }
 }
 
 [HarmonyPatch(typeof(TMP_Text), nameof(TMP_Text.text), MethodType.Setter)]
-public static class Patch_TMP_Text
+public static class Patch_TMP_Text_Setter
 {
-    public static CultureInfo Turkish => CultureInfo.GetCultureInfo("tr-TR");
     public static void Prefix(TMP_Text __instance, ref string value)
     {
-        var systemContext = SRSingleton<SystemContext>.Instance;
-        if (systemContext && systemContext.LocalizationDirector && systemContext.LocalizationDirector.GetCurrentLocaleCode() == "tr")
-            if (__instance.font && __instance.font.name.Contains("Runsell Type"))
+        // If value is empty/null in Swedish mode, log it
+        if (string.IsNullOrEmpty(value))
+        {
+            var ctx = SRSingleton<SystemContext>.Instance;
+            if (ctx?.LocalizationDirector?.GetCurrentLocaleCode() == "sv")
             {
-                value = value.ToUpper(Turkish);
+                MelonLogger.Warning($"Trying to set EMPTY text in Swedish mode");
             }
+        }
+        else if (value.Length < 100)
+        {
+            MelonLogger.Msg($"Setting text: '{value}'");
+        }
     }
 }

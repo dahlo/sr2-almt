@@ -1,13 +1,14 @@
 ﻿using System.Text.Json;
 using MelonLoader.TinyJSON;
 using MelonLoader.Utils;
+using MelonLoader;
 using UnityEngine.Localization.Tables;
 
 namespace AnyLangMod
 {
   internal static class RegenerateTranslationsUtils
   {
-    internal static bool ifRegenerate = false;
+    internal static bool ifRegenerate = true;
     private static System.Collections.Generic.List<string> catchedLists = new System.Collections.Generic.List<string>();
     private static System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>> translations = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>>();
 
@@ -30,7 +31,7 @@ namespace AnyLangMod
 
     internal static void ConvertDirectoryIntoFiles()
     {
-      var outputDir = Path.Combine(MelonEnvironment.MelonBaseDirectory, "AnyLangMod", "enNew");
+      var outputDir = Path.Combine(MelonEnvironment.MelonBaseDirectory, "AnyLangMod", "enLatest");
       Directory.CreateDirectory(outputDir);
       
       foreach (System.Collections.Generic.KeyValuePair<string, System.Collections.Generic.Dictionary<string, string>>
@@ -43,6 +44,7 @@ namespace AnyLangMod
           WriteIndented = true
         }));
       }
+      MelonLogger.Msg($"Dumped current English translation to {outputDir}");
     }
   }
 }

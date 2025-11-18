@@ -59,6 +59,7 @@ cp "$GAME_PATH/MelonLoader/Il2CppAssemblies/Unity.TextMeshPro.dll" lib/
 cp "$GAME_PATH/MelonLoader/Il2CppAssemblies/UnityEngine.AssetBundleModule.dll" lib/
 cp "$GAME_PATH/MelonLoader/Il2CppAssemblies/UnityEngine.CoreModule.dll" lib/
 cp "$GAME_PATH/MelonLoader/Il2CppAssemblies/UnityEngine.TextRenderingModule.dll" lib/
+cp "$GAME_PATH/MelonLoader/Il2CppAssemblies/UnityEngine.UI.dll" lib/
 
 echo ""
 echo "✓ Setup complete!"

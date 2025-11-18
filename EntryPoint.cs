@@ -81,10 +81,6 @@ namespace AnyLangMod
                 Type desiredType,
                 ref AsyncOperationHandle __result)
             {
-                if (location != null && location.PrimaryKey.Contains("_sv"))
-                {
-                    MelonLogger.Msg($"Request for Swedish resource: {location.PrimaryKey}");
-                }
 
                 if (location == null || !location.PrimaryKey.Contains("MODDEDLanguage/"))
                     return true;

@@ -30,7 +30,7 @@ namespace AnyLangMod
         /// <summary>
         /// Mod author name (will appear in the mod information).
         /// </summary>
-        public const string ModAuthor = "YourName";
+        public const string ModAuthor = "Dahlo";
         
         /// <summary>
         /// Mod version.

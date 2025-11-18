@@ -25,11 +25,16 @@
     <Reference Include="lib/UnityEngine.AssetBundleModule.dll" />
     <Reference Include="lib/UnityEngine.CoreModule.dll" />
     <Reference Include="lib/UnityEngine.TextRenderingModule.dll" />
+    <Reference Include="lib/UnityEngine.UI.dll" />
   </ItemGroup>
 
   <!-- Embedded resources -->
   <ItemGroup>
+    <!-- Font asset bundle -->
+      <EmbeddedResource Include="Assets/morelanguages">
+      <Link>morelanguages</Link>
+      </EmbeddedResource>
     <!-- Translation JSON files -->
-    <EmbeddedResource Include="LangFiles\**\*.json" />
+    <EmbeddedResource Include="LangFiles/**/*.json" />
   </ItemGroup>
 </Project>

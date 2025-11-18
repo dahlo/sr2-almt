@@ -75,7 +75,6 @@ namespace AnyLangMod
 
       if (result != null)
       {
-        MelonLogger.Msg($"Installing font {result.name} for {textMeshPro.font.name}");
         if (!textMeshPro.font.m_FallbackFontAssetTable.Contains(result))
         {
           textMeshPro.font.m_FallbackFontAssetTable.Add(result);

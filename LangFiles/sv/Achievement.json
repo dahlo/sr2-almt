@@ -1,4 +1,4 @@
-{
+
   "a.CoreBreach.name": "Kärnbrott",
   "a.FlyLikeABea.name": "Flyg som en Bea",
   "a.TinkerTailorSlimes.name": "Tinker Tailor Science Slime",
@@ -52,7 +52,7 @@
   "a.SecretBehindTheWaterfall.description": "Upptäck ingången till Powderfall Bluffs.",
   "a.MakeAnOmelette.description": "Krossa ett Äggig Slimeägg.",
   "a.RainbowExplorer.description": "Upptäck tre områden.",
-  "a.FriendFromTheFuture.description": "Interagera med varje GG Research Drone och varje Gigi-projektor.",
+  "a.FriendFromTheFuture.description": "Interagera med varje GG forskningsdrönare och varje Gigi-projektor.",
   "a.AllThatGlitters.description": "Ha en Förunderlig Diamant, Solsaft, Bidrottninggelé och Åskmot i din vac samtidigt.",
   "a.PolestarPro.description": "Köp 40 föremål i Polestar Provisions-butiken.",
   "a.Recharged.description": "Bli träffad av en blixt.",
